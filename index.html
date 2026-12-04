@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedLearn Tanzania | Medical Education</title>
+<style>
+:root {
+  --blue:#1769aa;
+  --dark:#123452;
+  --light:#f2f7fc;
+  --white:#fff;
+  --muted:#65778a;
+  --green:#16865b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:var(--light);color:var(--dark)
+}
+header{
+  background:var(--white);padding:15px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 10px #0000000c;
+  position:sticky;top:0;z-index:5
+}
+.logo{font-size:23px;font-weight:bold;color:var(--blue)}
+.logo span{color:var(--green)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{
+  border:0;background:transparent;padding:10px;
+  color:var(--dark);cursor:pointer;border-radius:7px
+}
+nav button:hover,nav button.active{
+  background:#e4f0fb;color:var(--blue)
+}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  background:linear-gradient(120deg,#124e7e,#2189c7);
+  color:white;padding:35px;border-radius:16px;
+  margin-bottom:25px
+}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{line-height:1.6;max-width:650px}
+.hero button,.primary{
+  background:#fff;color:var(--blue);border:0;
+  padding:12px 18px;border-radius:8px;
+  font-weight:bold;cursor:pointer
+}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;margin:20px 0
+}
+.card{
+  background:white;padding:20px;border-radius:12px;
+  box-shadow:0 2px 12px #00000009
+}
+.card h3{margin-top:5px}
+.card p{color:var(--muted);line-height:1.5}
+.card button,.action{
+  background:var(--blue);color:white;border:0;
+  padding:10px 14px;border-radius:7px;cursor:pointer
+}
+.card button:hover,.action:hover{background:var(--dark)}
+h2{color:var(--dark)}
+input,select{
+  width:100%;padding:12px;margin:8px 0 15px;
+  border:1px solid #d2dfeb;border-radius:8px;
+  font-size:15px;background:white
+}
+.question{
+  background:white;padding:20px;border-radius:12px;
+  margin:15px 0;line-height:1.6
+}
+.option{
+  display:block;padding:10px;margin:8px 0;
+  background:#f2f7fc;border-radius:7px;cursor:pointer
+}
+.option input{width:auto;margin:0 8px 0 0}
+.result{font-weight:bold;margin-top:12px}
+.correct{color:var(--green)}
+.wrong{color:#c0392b}
+.term{
+  background:white;padding:15px;border-radius:9px;
+  margin:10px 0;border-left:4px solid var(--blue)
+}
+footer{
+  background:#123452;color:white;text-align:center;
+  padding:25px;margin-top:35px;line-height:1.7
+}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:650px){
+  header{align-items:flex-start;flex-direction:column;gap:10px}
+  nav{width:100%}
+  nav button{font-size:12px;padding:8px}
+  .hero{padding:23px}
+  .hero h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Med<span>Learn</span> 🇹🇿</div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('notes',this)">Notes</button>
+    <button onclick="showPage('quiz',this)">MCQs</button>
+    <button onclick="showPage('dictionary',this)">Dictionary</button>
+    <button onclick="showPage('cases',this)">Clinical Cases</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Welcome to MedLearn Tanzania</h1>
+    <p>Your medical learning companion. Study medical subjects,
+    practise clinical questions, improve your medical English
+    and develop clinical reasoning skills.</p>
+    <button onclick="showPage('notes')">Start Learning →</button>
+  </div>
+
+  <h2>Your learning centre</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>📚 Medical Notes</h3>
+      <p>Learn anatomy, physiology, pathology and clinical medicine.</p>
+      <button onclick="showPage('notes')">Explore Notes</button>
+    </div>
+    <div class="card">
+      <h3>📝 MCQ Practice</h3>
+      <p>Test your knowledge and receive instant feedback.</p>
+      <button onclick="showPage('quiz')">Take a Quiz</button>
+    </div>
+    <div class="card">
+      <h3>🌍 Medical Dictionary</h3>
+      <p>Understand medical terminology in English and Swahili.</p>
+      <button onclick="showPage('dictionary')">Learn Terms</button>
+    </div>
+    <div class="card">
+      <h3>🩺 Clinical Cases</h3>
+      <p>Practise history taking, diagnosis and clinical reasoning.</p>
+      <button onclick="showPage('cases')">Explore Cases</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>My learning progress</h3>
+    <p>Questions answered: <strong id="answered">0</strong></p>
+    <p>Correct answers: <strong id="correctCount">0</strong></p>
+    <p class="small">Progress is stored locally in this browser.</p>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="page">
+  <h2>Medical Study Notes</h2>
+  <p>Select a subject to explore its introductory notes.</p>
+  <input id="noteSearch" placeholder="Search medical subjects..."
+    oninput="filterNotes()">
+  <div id="noteList" class="cards"></div>
+  <div id="noteContent" class="card" style="display:none">
+    <button class="action" onclick="closeNote()">← Back to subjects</button>
+    <h2 id="noteTitle"></h2>
+    <div id="noteText"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <h2>Medical MCQ Practice</h2>
+  <p>Choose the best answer. Select Submit to see your result.</p>
+  <div id="quizArea"></div>
+  <button class="action" onclick="submitQuiz()">Submit Answers</button>
+  <div id="quizResult" class="result"></div>
+  <button class="action" onclick="resetQuiz()" style="margin-top:12px">
+    Try Again
+  </button>
+</section>
+
+<!-- DICTIONARY -->
+<section id="dictionary" class="page">
+  <h2>Medical English–Swahili Dictionary</h2>
+  <input id="termSearch" placeholder="Search a medical term..."
+    oninput="filterTerms()">
+  <div id="termList"></div>
+</section>
+
+<!-- CASES -->
+<section id="cases" class="page">
+  <h2>Clinical Case Studies</h2>
+  <div class="card">
+    <h3>Case 1: Suspected Pulmonary Tuberculosis</h3>
+    <p>A 35-year-old patient presents with a persistent cough,
+    weight loss, night sweats and fever for several weeks.</p>
+    <h4>Learning questions</h4>
+    <p>1. What is your most likely diagnosis?</p>
+    <p>2. What other history would you obtain?</p>
+    <p>3. Which investigations would you request?</p>
+    <p>4. What complications may occur?</p>
+    <button class="action" onclick="toggleAnswer('caseAnswer')">
+      Show Suggested Discussion
+    </button>
+    <div id="caseAnswer" style="display:none">
+      <h4>Suggested discussion</h4>
+      <p><strong>Possible diagnosis:</strong> Pulmonary tuberculosis.</p>
+      <p><strong>History:</strong> Contact with TB, previous TB,
+      HIV testing history with consent, smoking and symptom duration.</p>
+      <p><strong>Investigations:</strong> Sputum Xpert MTB/RIF Ultra,
+      chest X-ray and other tests guided by clinical assessment.</p>
+      <p><strong>Complications:</strong> Haemoptysis, respiratory
+      failure, bronchiectasis and disseminated TB.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Case 2: Suspected Diabetes Mellitus</h3>
+    <p>A 48-year-old patient reports excessive thirst, frequent
+    urination, increased hunger and unexplained weight loss.</p>
+    <h4>Learning questions</h4>
+    <p>1. What is the likely diagnosis?</p>
+    <p>2. Which laboratory tests confirm it?</p>
+    <p>3. What acute complications should you consider?</p>
+    <button class="action" onclick="toggleAnswer('caseAnswer2')">
+      Show Suggested Discussion
+    </button>
+    <div id="caseAnswer2" style="display:none">
+      <p><strong>Possible diagnosis:</strong> Diabetes mellitus.</p>
+      <p><strong>Tests:</strong> Fasting plasma glucose, HbA1c,
+      random plasma glucose in symptomatic patients, or OGTT.</p>
+      <p><strong>Acute complications:</strong> Diabetic ketoacidosis
+      and hyperosmolar hyperglycaemic state.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>MedLearn Tanzania</strong><br>
+  Learn. Practise. Improve. Become a better healthcare professional.<br>
+  <span class="small" style="color:#dce9f5">
+    Educational resource only. Not a substitute for clinical guidelines,
+    professional supervision or medical advice.
+  </span>
+  <br>© 2026 MedLearn Tanzania
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  if(id==='notes') renderNotes();
+  if(id==='quiz') renderQuiz();
+  if(id==='dictionary') renderTerms();
+  window.scrollTo(0,0);
+}
+
+// MEDICAL NOTES
+const notes=[
+ {name:"Anatomy",text:"<h3>Introduction to Anatomy</h3><p>Anatomy is the study of the structure of the human body.</p><h4>Main divisions</h4><ul><li>Gross anatomy</li><li>Microscopic anatomy</li><li>Developmental anatomy</li><li>Clinical anatomy</li></ul>"},
+ {name:"Physiology",text:"<h3>Introduction to Physiology</h3><p>Physiology is the study of normal functions of the human body.</p><h4>Main systems</h4><ul><li>Cardiovascular system</li><li>Respiratory system</li><li>Renal system</li><li>Nervous system</li></ul>"},
+ {name:"Biochemistry",text:"<h3>Introduction to Biochemistry</h3><p>Biochemistry studies chemical processes in living organisms.</p><ul><li>Carbohydrates</li><li>Proteins</li><li>Lipids</li><li>Enzymes</li><li>Vitamins</li></ul>"},
+ {name:"Pathology",text:"<h3>Introduction to Pathology</h3><p>Pathology is the study of disease, including its causes and mechanisms.</p><ul><li>Cell injury</li><li>Inflammation</li><li>Neoplasia</li><li>Haemodynamic disorders</li></ul>"},
+ {name:"Pharmacology",text:"<h3>Introduction to Pharmacology</h3><p>Pharmacology studies drugs and their effects on living organisms.</p><ul><li>Pharmacokinetics</li><li>Pharmacodynamics</li><li>Drug interactions</li><li>Adverse drug reactions</li></ul>"},
+ {name:"Internal Medicine",text:"<h3>Introduction to Internal Medicine</h3><p>Internal medicine focuses on prevention, diagnosis and non-surgical management of adult diseases.</p><ul><li>Cardiology</li><li>Respiratory medicine</li><li>Neurology</li><li>Gastroenterology</li><li>Nephrology</li><li>Endocrinology</li></ul>"}
+];
+
+function renderNotes(){
+ document.getElementById('noteContent').style.display='none';
+ document.getElementById('noteList').style.display='grid';
+ filterNotes();
+}
+function filterNotes(){
+ const q=document.getElementById('noteSearch').value.toLowerCase();
+ document.getElementById('noteList').innerHTML=notes
+ .filter(n=>n.name.toLowerCase().includes(q))
+ .map(n=>`<div class="card"><h3>${n.name}</h3>
+ <p>Explore ${n.name} study materials.</p>
+ <button onclick="openNote('${n.name}')">Read Notes</button></div>`).join('');
+}
+function openNote(name){
+ const n=notes.find(x=>x.name===name);
+ if(!n)return;
+ document.getElementById('noteTitle').textContent=n.name;
+ document.getElementById('noteText').innerHTML=n.text;
+ document.getElementById('noteContent').style.display='block';
+ document.getElementById('noteList').style.display='none';
+}
+function closeNote(){renderNotes()}
+
+// MCQ QUESTIONS
+const questions=[
+ {q:"What is the functional unit of the kidney?",a:["Neuron","Nephron","Alveolus","Hepatocyte","Glomerulus"],c:1,e:"The nephron is the structural and functional unit of the kidney."},
+ {q:"Which organism causes pulmonary tuberculosis?",a:["Streptococcus pneumoniae","Mycobacterium tuberculosis","Staphylococcus aureus","Escherichia coli","Candida albicans"],c:1,e:"Pulmonary tuberculosis is usually caused by Mycobacterium tuberculosis."},
+ {q:"Which hormone lowers blood glucose?",a:["Glucagon","Cortisol","Insulin","Adrenaline","Growth hormone"],c:2,e:"Insulin promotes glucose uptake and storage, reducing blood glucose."},
+ {q:"Which chamber pumps blood into the systemic circulation?",a:["Right atrium","Right ventricle","Left atrium","Left ventricle","Both atria"],c:3,e:"The left ventricle pumps oxygenated blood into the aorta."},
+ {q:"What is the normal adult resting heart rate range?",a:["20–40 bpm","40–50 bpm","60–100 bpm","110–140 bpm","150–180 bpm"],c:2,e:"A typical normal adult resting heart rate is 60–100 beats per minute."}
+];
+let submitted=false;
+function renderQuiz(){
+ const area=document.getElementById('quizArea');
+ area.innerHTML=questions.map((q,i)=>`
+ <div class="question" id="question${i}">
+ <strong>Question ${i+1}: ${q.q}</strong>
+ ${q.a.map((a,j)=>`<label class="option">
+ <input type="radio" name="q${i}" value="${j}">${String.fromCharCode(65+j)}. ${a}
+ </label>`).join('')}
+ <div id="feedback${i}"></div>
+ </div>`).join('');
+ document.getElementById('quizResult').textContent='';
+ submitted=false;
+}
+function submitQuiz(){
+ if(submitted)return;
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const feedback=document.getElementById(`feedback${i}`);
+ if(!selected){
+ feedback.innerHTML='<p class="wrong">Not answered.</p>';
+ return;
+ }
+ answered++;
+ if(Number(selected.value)===q.c){
+ score++;
+ feedback.innerHTML=`<p class="correct">Correct! ${q.e}</p>`;
+ }else{
+ feedback.innerHTML=`<p class="wrong">Incorrect. Correct answer: ${q.a[q.c]}. ${q.e}</p>`;
+ }
+ });
+ if(answered===0){
+ document.getElementById('quizResult').textContent='Please answer at least one question.';
+ return;
+ }
+ submitted=true;
+ const oldAnswered=Number(localStorage.getItem('answered')||0);
+ const oldCorrect=Number(localStorage.getItem('correct')||0);
+ localStorage.setItem('answered',oldAnswered+answered);
+ localStorage.setItem('correct',oldCorrect+score);
+ document.getElementById('quizResult').textContent=
+ `Your score: ${score}/${questions.length} | You answered ${answered} questions.`;
+ updateProgress();
+}
+function resetQuiz(){renderQuiz()}
+
+// MEDICAL DICTIONARY
+const terms=[
+ {en:"Afebrile",sw:"Kutokuwa na homa",meaning:"A patient without fever."},
+ {en:"Febrile",sw:"Mwenye homa",meaning:"Having a fever."},
+ {en:"Cachexia",sw:"Udhaifu na kukonda sana",meaning:"Severe weight and muscle loss associated with disease."},
+ {en:"Dyspnoea",sw:"Kupumua kwa shida",meaning:"The sensation of difficult or uncomfortable breathing."},
+ {en:"Haemoptysis",sw:"Kukohoa damu",meaning:"Coughing up blood originating from the respiratory tract."},
+ {en:"Oedema",sw:"Kuvimba kutokana na maji",meaning:"Abnormal accumulation of fluid in tissues."},
+ {en:"Tachycardia",sw:"Mapigo ya moyo kwenda kasi",meaning:"An abnormally fast heart rate."},
+ {en:"Bradycardia",sw:"Mapigo ya moyo kwenda polepole",meaning:"An abnormally slow heart rate."},
+ {en:"Jaundice",sw:"Manjano",meaning:"Yellow discolouration of the skin and sclera."},
+ {en:"Anaemia",sw:"Upungufu wa damu",meaning:"Reduced haemoglobin concentration below the appropriate reference threshold."}
+];
+function renderTerms(){filterTerms()}
+function filterTerms(){
+ const q=document.getElementById('termSearch').value.toLowerCase();
+ document.getElementById('termList').innerHTML=terms
+ .filter(t=>(t.en+" "+t.sw+" "+t.meaning).toLowerCase().includes(q))
+ .map(t=>`<div class="term"><strong>${t.en}</strong>
+ <p><strong>Kiswahili:</strong> ${t.sw}</p>
+ <p>${t.meaning}</p></div>`).join('');
+}
+
+// CLINICAL CASES
+function toggleAnswer(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==='none'?'block':'none';
+}
+
+// PROGRESS
+function updateProgress(){
+ document.getElementById('answered').textContent=localStorage.getItem('answered')||0;
+ document.getElementById('correctCount').textContent=localStorage.getItem('correct')||0;
+}
+renderNotes();
+renderQuiz();
+renderTerms();
+updateProgress();
+</script>
+</body>
+</html>
